@@ -136,7 +136,16 @@
 
     const liveEl = document.getElementById('topLiveBadge');
     if (liveEl) {
-      liveEl.innerHTML = `<i></i> ${window.FG.apiOnline ? 'SERVER SYNCED' : 'LOCAL DEMO'}`;
+      if (window.FG.apiOnline) {
+        liveEl.innerHTML = '<i></i> SERVER SYNCED';
+        liveEl.title = 'Connected to Node.js backend API';
+      } else if (window.__FG_STATIC_MODE__) {
+        liveEl.innerHTML = '<i></i> PUBLIC STATIC DEMO';
+        liveEl.title = 'GitHub Pages static hosting — changes persist locally in this browser';
+      } else {
+        liveEl.innerHTML = '<i></i> LOCAL DEMO';
+        liveEl.title = 'Browser-local demo storage';
+      }
     }
 
     const roleName = document.getElementById('activeUserName');
@@ -224,6 +233,13 @@
 
     renderPortalEnhancements();
     updateGlobalBadges();
+
+    window.addEventListener('offline', () => {
+      window.FG.toast('You appear to be offline. Local modules and cached data remain available.', 'warn');
+    });
+    window.addEventListener('online', () => {
+      window.FG.toast('Internet connection restored.');
+    });
   }
 
   window.FGApp = { switchView, focusMapOn };

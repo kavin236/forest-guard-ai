@@ -292,9 +292,21 @@
 
     try {
       if (sourceEl) sourceEl.textContent = 'Fetching...';
-      const resp = await fetch('/api/weather/live');
-      const data = await resp.json();
-      if (!resp.ok || !data.current) throw new Error(data.error || 'Weather feed unavailable');
+      let data;
+      if (window.FG?.apiOnline) {
+        const resp = await fetch('/api/weather/live');
+        data = await resp.json();
+        if (!resp.ok || !data.current) throw new Error(data.error || 'Weather feed unavailable');
+      } else {
+        const lat = Number(window.FG?.state?.hq?.lat || 11.58);
+        const lng = Number(window.FG?.state?.hq?.lng || 76.56);
+        const resp = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,rain,weather_code`
+        );
+        const raw = await resp.json();
+        if (!resp.ok || !raw.current) throw new Error('Weather feed unavailable');
+        data = { lat, lng, current: raw.current };
+      }
       if (tempEl) tempEl.textContent = `${Math.round(data.current.temperature_2m)}°C`;
       if (humEl) humEl.textContent = `${Math.round(data.current.relative_humidity_2m)}%`;
       if (windEl) windEl.textContent = `${Math.round(data.current.wind_speed_10m)} km/h`;

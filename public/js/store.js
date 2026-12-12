@@ -87,7 +87,8 @@
         if (savedUser) this.currentUser = JSON.parse(savedUser);
       } catch { /* ignore */ }
 
-      if (location.protocol.startsWith('http')) {
+      const staticMode = Boolean(global.__FG_STATIC_MODE__);
+      if (!staticMode && location.protocol.startsWith('http')) {
         try {
           const resp = await fetch('/api/state', { cache: 'no-store' });
           if (resp.ok) {
@@ -103,10 +104,26 @@
       if (!this.state) {
         try {
           const cached = localStorage.getItem(STORAGE_KEY);
-          this.state = cached ? JSON.parse(cached) : structuredClone(FALLBACK_SEED);
+          if (cached) this.state = JSON.parse(cached);
         } catch {
-          this.state = structuredClone(FALLBACK_SEED);
+          this.state = null;
         }
+      }
+
+      if (!this.state && location.protocol.startsWith('http')) {
+        try {
+          const seedResp = await fetch('./data/forestguard-seed.json', { cache: 'no-store' });
+          if (seedResp.ok) {
+            this.state = await seedResp.json();
+            this.saveLocalCache();
+          }
+        } catch {
+          /* fall back to built-in minimal seed */
+        }
+      }
+
+      if (!this.state) {
+        this.state = structuredClone(FALLBACK_SEED);
       }
 
       if (!this.currentUser || !this.state.users.some((u) => u.id === this.currentUser.id)) {

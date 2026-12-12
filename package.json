@@ -1,0 +1,16 @@
+{
+  "name": "forest-guard-ai",
+  "version": "2.0.0",
+  "description": "FORESTGUARD AI - Advanced Forest Management, Intelligence, Surveillance, and Conservation System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/server.test.js"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "chart.js": "^4.6.3",
+    "@tensorflow/tfjs": "^4.22.0",
+    "@tensorflow-models/coco-ssd": "^2.2.3"
+  }
+}

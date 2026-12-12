@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORESTGUARD AI | Advanced Forest Management & Intelligence Network</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">♧</div>
+    <div>
+      <h1 id="brandTitleHeading">FORESTGUARD <span>AI</span></h1>
+      <small id="brandTagline">PROTECT • PRESERVE • THRIVE</small>
+    </div>
+  </div>
+  <nav class="portal-links">
+    <a href="#overview">Home</a>
+    <a href="#systems">Systems</a>
+    <a href="#digital-twin">Digital Twin</a>
+    <a href="#climate">Climate</a>
+    <a href="#satellite">Satellite</a>
+    <a href="#network">Network</a>
+    <a href="#wildlife">Wildlife</a>
+    <a href="#resources">Resources</a>
+    <a href="#community">Community</a>
+    <a href="#demo">Demo</a>
+  </nav>
+  <div class="header-actions">
+    <div class="live" id="topLiveBadge"><i></i> DEMO LIVE</div>
+    <button class="role-chip" id="activeRoleBtn" title="Switch Officer / Admin Session">
+      👤 <span id="activeUserName">RFO Vikram Rathore</span> • <strong id="activeUserRole">Forest Officer</strong> ▾
+    </button>
+    <button class="sos-header-btn" id="headerSosBtn">🆘 SOS</button>
+  </div>
+</header>
+
+<div class="module-nav-wrap">
+  <div class="module-nav" role="tablist" aria-label="ForestGuard AI Modules">
+    <button class="mod-tab active" data-view="portal-overview">🌿 Overview & Lab</button>
+    <button class="mod-tab" data-view="officer-dashboard">🛡️ Forest Officer <span class="tab-badge" id="tabBadgeReports" style="display:none">0</span></button>
+    <button class="mod-tab" data-view="subordinate-dashboard">🥾 Subordinate Officer</button>
+    <button class="mod-tab" data-view="ai-surveillance">🤖 AI Surveillance</button>
+    <button class="mod-tab" data-view="live-map">🗺️ Live Forest Map</button>
+    <button class="mod-tab" data-view="wildlife-protection">🐾 Wildlife Protection</button>
+    <button class="mod-tab" data-view="emergency-system">🚨 Emergency Response <span class="tab-badge" id="tabBadgeEmergencies" style="display:none">0</span></button>
+    <button class="mod-tab" data-view="analytics">📈 Analytics</button>
+    <button class="mod-tab" data-view="comms">💬 Comms Hub</button>
+    <button class="mod-tab" data-view="admin-portal">⚙️ Admin & Site Builder</button>
+    <button class="mod-tab" id="toggleAllSectionsBtn" title="Show all modules on one scrolling page">⊞ All View</button>
+  </div>
+</div>
+
+<main>
+  <div class="priority-banner" id="priorityEmergencyBanner">
+    <div id="priorityEmergencyText" style="font-size:13px"></div>
+    <button class="btn sm danger" id="bannerViewEmergencyBtn">Open Emergency Command →</button>
+  </div>
+
+  <!-- =====================================================
+       VIEW 0: PRESERVED ORIGINAL PORTAL, SYSTEMS & LAB
+  ====================================================== -->
+  <div id="portal-overview" class="view-section active">
+    <div class="panel" style="margin-bottom:14px;border-color:rgba(49,231,237,.35)">
+      <div class="panel-body" style="padding:10px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="small" id="publicSiteBannerText">
+          Prototype & Field Command Suite — Live GPS, TensorFlow.js object detection, and Leaflet mapping run locally; clearly labeled simulated feeds never masquerade as live telemetry.
+        </div>
+        <div class="btn-row">
+          <button class="btn sm primary" onclick="FGApp.switchView('officer-dashboard')">🛡️ Officer Dashboard</button>
+          <button class="btn sm cyan-btn" onclick="FGApp.switchView('subordinate-dashboard')">🥾 Subordinate Portal</button>
+          <button class="btn sm" onclick="FGApp.switchView('live-map')">🗺️ Live OSM Map</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: OVERVIEW -->
+    <section id="overview">
+      <div class="section-title first" id="heroTitleHeading">FOREST INTELLIGENCE CONTROL CENTRE</div>
+      <p class="section-sub" id="heroSubText">
+        An integrated forest protection network combining environmental monitoring,
+        early-warning intelligence, biodiversity observation, resilient communication
+        and community-centred conservation.
+      </p>
+
+      <div class="grid overview-grid">
+        <!-- LEFT METRICS -->
+        <div class="left-stack">
+          <div class="panel">
+            <div class="panel-head">🌿 Forest Health Index <span class="green">● LIVE DEMO</span></div>
+            <div class="panel-body">
+              <div class="metric" id="healthScore">92%</div>
+              <div class="metric-label">Illustrative forest health score</div>
+              <div class="progress"><span id="healthBar" style="width:92%"></span></div>
+              <p class="small" style="margin-top:12px">A sample indicator combining vegetation, environment and monitoring status. Not an official ecological assessment.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">📊 Network Statistics</div>
+            <div class="panel-body">
+              <div class="stat-row"><span>🔥 Active Alerts</span><b class="green" id="alertCount">0</b></div>
+              <div class="stat-row"><span>🐾 Wildlife Records</span><b class="green" id="wildCount">0</b></div>
+              <div class="stat-row"><span>🌳 Monitoring Zones</span><b class="green">5</b></div>
+              <div class="stat-row"><span>📡 Monitoring Stations</span><b class="green">50</b></div>
+              <div class="stat-row"><span>🏕️ Regional Base Camps</span><b class="green">5</b></div>
+              <div class="stat-row"><span>🏢 Central HQ</span><b class="green">1</b></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">⚡ Quick Actions</div>
+            <div class="panel-body">
+              <div class="btn-row">
+                <button class="btn primary" onclick="simulate('fire')">🔥 Fire Alert</button>
+                <button class="btn" onclick="simulate('smoke')">🌫️ Smoke</button>
+                <button class="btn" onclick="simulate('sensor')">📡 Sensor Fault</button>
+                <button class="btn" onclick="simulate('signal')">📶 Signal Loss</button>
+                <button class="btn" onclick="simulate('power')">🔋 Power Issue</button>
+                <button class="btn" onclick="simulate('wildlife')">🐾 Wildlife</button>
+                <button class="btn danger" onclick="resetDemo()">↻ Reset Demo</button>
+              </div>
+              <p class="small" style="margin-top:12px">These controls create simulated events only. They do not contact emergency services.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTRE FICTIONAL FOREST MAP -->
+        <div class="panel map-panel">
+          <div class="map-top">
+            <div class="map-tag">🛰️ FICTIONAL FOREST MAP</div>
+            <div class="map-tag">5 ZONES • 50 STATIONS</div>
+          </div>
+
+          <svg class="forest-map" viewBox="0 0 700 620" role="img" aria-label="Fictional irregular forest island map with monitoring locations">
+            <defs>
+              <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="#70a6c4" stroke-opacity=".18" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="landGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#426b4c"/>
+                <stop offset=".5" stop-color="#153d2c"/>
+                <stop offset="1" stop-color="#09291f"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <clipPath id="forestClip">
+                <path d="M330 40 L390 53 430 43 472 72 514 68 548 104 575 116 589 154 625 179 635 220 615 260 628 301 608 343 618 390 588 425 581 472 548 503 535 548 488 564 460 596 413 581 375 608 331 585 296 601 265 567 222 562 204 530 168 516 151 478 113 461 106 424 72 406 83 367 55 342 72 300 54 267 79 230 70 190 104 166 111 126 153 107 180 80 223 91 251 57 294 69Z"/>
+              </clipPath>
+            </defs>
+
+            <rect width="700" height="620" fill="#071d31"/>
+            <rect width="700" height="620" fill="url(#gridPattern)"/>
+            <g opacity=".3" fill="#24517a">
+              <path d="M0 400 Q100 370 160 420 T300 430 T450 390 T700 420V620H0Z"/>
+            </g>
+            <path d="M330 40 L390 53 430 43 472 72 514 68 548 104 575 116 589 154 625 179 635 220 615 260 628 301 608 343 618 390 588 425 581 472 548 503 535 548 488 564 460 596 413 581 375 608 331 585 296 601 265 567 222 562 204 530 168 516 151 478 113 461 106 424 72 406 83 367 55 342 72 300 54 267 79 230 70 190 104 166 111 126 153 107 180 80 223 91 251 57 294 69Z"
+              fill="none" stroke="#35eff0" stroke-width="13" opacity=".3" filter="url(#glow)"/>
+            <path d="M330 40 L390 53 430 43 472 72 514 68 548 104 575 116 589 154 625 179 635 220 615 260 628 301 608 343 618 390 588 425 581 472 548 503 535 548 488 564 460 596 413 581 375 608 331 585 296 601 265 567 222 562 204 530 168 516 151 478 113 461 106 424 72 406 83 367 55 342 72 300 54 267 79 230 70 190 104 166 111 126 153 107 180 80 223 91 251 57 294 69Z"
+              fill="url(#landGradient)" stroke="#37d9e5" stroke-width="3"/>
+
+            <g clip-path="url(#forestClip)">
+              <rect x="40" y="35" width="600" height="580" fill="url(#gridPattern)"/>
+              <g fill="#78a96a" opacity=".25">
+                <path d="M80 100L170 80 210 140 160 210 70 180Z"/>
+                <path d="M280 60L390 55 440 140 360 190 280 150Z"/>
+                <path d="M470 100L590 130 610 230 530 250 470 190Z"/>
+                <path d="M100 290L230 250 290 340 220 420 100 390Z"/>
+                <path d="M340 270L500 260 560 370 450 450 340 390Z"/>
+                <path d="M220 440L380 420 450 540 310 590 210 530Z"/>
+              </g>
+              <g fill="none" stroke="#a6d59a" stroke-opacity=".24" stroke-width="2">
+                <path d="M70 180Q200 120 290 180T590 160"/>
+                <path d="M60 300Q200 240 330 300T620 280"/>
+                <path d="M90 420Q240 360 380 430T590 420"/>
+                <path d="M190 80Q240 200 200 300T260 560"/>
+                <path d="M420 60Q380 180 450 290T460 560"/>
+              </g>
+              <path d="M510 170 Q470 230 520 270 T490 350 T530 430 T470 520"
+                fill="none" stroke="#24a9d9" stroke-width="9" opacity=".65"/>
+              <path d="M510 170 Q470 230 520 270 T490 350 T530 430 T470 520"
+                fill="none" stroke="#7bd9ed" stroke-width="2"/>
+              <g fill="#b9c5b7" opacity=".5">
+                <ellipse cx="175" cy="130" rx="65" ry="15"/>
+                <ellipse cx="400" cy="100" rx="42" ry="11"/>
+                <ellipse cx="300" cy="370" rx="55" ry="13"/>
+                <ellipse cx="190" cy="470" rx="34" ry="9"/>
+              </g>
+              <g fill="#ff642d" opacity=".85">
+                <circle cx="245" cy="150" r="7"/><circle cx="265" cy="140" r="5"/>
+                <circle cx="285" cy="155" r="8"/><circle cx="260" cy="175" r="4"/>
+              </g>
+            </g>
+
+            <g fill="none" stroke="#d6fff1" stroke-opacity=".23" stroke-width="1.5" stroke-dasharray="6 6">
+              <path d="M250 60L260 210 210 330 220 550"/>
+              <path d="M430 55L420 210 440 350 413 580"/>
+              <path d="M70 270L300 280 620 270"/>
+              <path d="M100 410L340 400 600 410"/>
+            </g>
+
+            <g>
+              <circle class="map-pin" cx="165" cy="170" r="6"/><text class="map-label" x="112" y="155">BASE CAMP A</text>
+              <circle class="map-pin" cx="350" cy="130" r="6"/><text class="map-label" x="360" y="125">BASE CAMP B</text>
+              <circle class="map-pin" cx="510" cy="300" r="6"/><text class="map-label" x="520" y="295">BASE CAMP C</text>
+              <circle class="map-pin" cx="320" cy="460" r="6"/><text class="map-label" x="330" y="455">BASE CAMP D</text>
+              <circle class="map-pin" cx="160" cy="370" r="6"/><text class="map-label" x="85" y="360">BASE CAMP E</text>
+              <circle cx="350" cy="310" r="10" fill="#38f58a" stroke="#eafff4" stroke-width="2" filter="url(#glow)"/>
+              <text class="map-label" x="365" y="325">CENTRAL HQ</text>
+              <circle class="map-pin" cx="270" cy="100" r="4"/><text class="map-label" x="278" y="92">NORTH RIDGE</text>
+              <circle class="map-pin" cx="555" cy="210" r="4"/><text class="map-label" x="565" y="210">EAST WATCH</text>
+              <circle class="map-pin" cx="275" cy="520" r="4"/><text class="map-label" x="285" y="535">SOUTH GATE</text>
+            </g>
+
+            <g transform="translate(65 550)">
+              <text fill="#eafff4" font-size="17" font-weight="bold">N</text>
+              <path d="M0 12L-9 40L0 33L9 40Z" fill="#eafff4"/>
+              <text x="35" y="4" fill="#b7ffff" font-size="10">FORESTGUARD ZONE MAP</text>
+            </g>
+          </svg>
+
+          <div class="map-legend">
+            <span><i class="legend-dot" style="background:#54ffff"></i>Monitoring</span>
+            <span><i class="legend-dot" style="background:#38f58a"></i>Headquarters</span>
+            <span><i class="legend-dot" style="background:#ff642d"></i>Simulated event</span>
+            <span><i class="legend-dot" style="background:#24a9d9"></i>Waterway</span>
+            <button class="btn sm cyan-btn" onclick="FGApp.switchView('live-map')" style="margin-left:auto">Open Live Leaflet Map →</button>
+          </div>
+          <div class="map-footer-strip">
+            <div class="map-footer-stat"><b>25 km²</b><span>Protected Reserve</span></div>
+            <div class="map-footer-stat"><b class="cyan">5 Camps + 1 HQ</b><span>Command Network</span></div>
+            <div class="map-footer-stat"><b>50 Nodes</b><span>Sample Telemetry Grid</span></div>
+          </div>
+        </div>
+
+        <!-- RIGHT STATUS -->
+        <div class="right-stack">
+          <div class="panel">
+            <div class="panel-head">🗺️ Zone Status <span class="green" id="zoneCountTag">5 ZONES</span></div>
+            <div class="panel-body" id="zoneStatus">
+              <div class="zone-row"><strong>Zone A</strong><i class="dot"></i><div class="progress"><span style="width:85%"></span></div></div>
+              <div class="zone-row"><strong>Zone B</strong><i class="dot"></i><div class="progress"><span style="width:72%"></span></div></div>
+              <div class="zone-row"><strong>Zone C</strong><i class="dot"></i><div class="progress"><span style="width:91%"></span></div></div>
+              <div class="zone-row"><strong>Zone D</strong><i class="dot"></i><div class="progress"><span style="width:78%"></span></div></div>
+              <div class="zone-row"><strong>Zone E</strong><i class="dot"></i><div class="progress"><span style="width:88%"></span></div></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span>🌤️ Forest Weather</span>
+              <span class="badge badge-sim" id="weatherSourceBadge">DEMO VALUES</span>
+            </div>
+            <div class="panel-body">
+              <div class="weather-icon">☀️ <b style="font-size:23px" id="weatherTemp">28°C</b></div>
+              <div class="stat-row"><span>Humidity</span><b class="cyan" id="weatherHumidity">62%</b></div>
+              <div class="stat-row"><span>Wind</span><b class="cyan" id="weatherWind">11 km/h</b></div>
+              <div class="stat-row"><span>Rainfall</span><b class="cyan" id="weatherRain">Low</b></div>
+              <button class="btn sm cyan-btn" onclick="fetchLiveReserveWeather()" style="width:100%;margin-top:8px">🌐 Fetch Live Open-Meteo Weather</button>
+              <p class="small" id="weatherDisclaimer" style="margin-top:8px">Illustrative dashboard values. Click above to load real-time Open-Meteo weather data.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">📢 Recent Alerts</div>
+            <div class="panel-body" id="alertLog">
+              <div class="alert-item">🟢 System initialised<br><span class="muted">Demo network ready</span></div>
+              <div class="alert-item">🟢 All five zones registered<br><span class="muted">50 sample monitoring stations</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURE IMAGE STRIP -->
+      <div class="grid feature-strip">
+        <a href="#climate" class="feature-card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Dense forest landscape">
+          <div>Microclimate Prediction<span>Weather and risk intelligence →</span></div>
+        </a>
+        <a href="#resources" class="feature-card">
+          <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=700" alt="Forest research camp">
+          <div>Smart Resource Coordination<span>Teams and supplies →</span></div>
+        </a>
+        <a href="#satellite" class="feature-card">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700" alt="Earth viewed from space">
+          <div>Satellite Change Detection<span>Forest change monitoring →</span></div>
+        </a>
+        <a href="#digital-twin" class="feature-card">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Forest canopy">
+          <div>Forest Digital Twin 2.0<span>Interactive forest model →</span></div>
+        </a>
+        <a href="#network" class="feature-card">
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700" alt="Landscape and communication infrastructure">
+          <div>Self-Healing Network 2.0<span>Resilient communication →</span></div>
+        </a>
+      </div>
+
+      <!-- PROJECT STRUCTURE -->
+      <div class="grid info-grid">
+        <div class="panel info-card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Forest ecosystem">
+          <div class="panel-body">
+            <h3>🌲 Five-Zone Forest Architecture</h3>
+            <p>A fictional 25 km² forest area divided into five zones of 5 km² each. Each zone has around 10 monitoring stations, a regional base camp and local monitoring support.</p>
+          </div>
+        </div>
+        <div class="panel info-card">
+          <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=700" alt="Forest field camp">
+          <div class="panel-body">
+            <h3>🏕️ Regional Base Camps</h3>
+            <p>Five regional base camps support monitoring, equipment checks, research activities, wildlife and flora observations, and local incident coordination.</p>
+          </div>
+        </div>
+        <div class="panel info-card">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Forest research landscape">
+          <div class="panel-body">
+            <h3>🏢 Central Headquarters</h3>
+            <p>The central headquarters receives zone reports, displays forest conditions, supports authorised coordinators and provides a shared overview of incidents and resources.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <div class="panel-head">📡 Forest Data Journey</div>
+        <div class="panel-body">
+          <div class="grid two-col">
+            <div>
+              <h3 class="green" style="font-size:14px;margin-bottom:10px">Monitoring Station → Base Camp → Central HQ</h3>
+              <p class="small">Environmental sensors, camera observations and device-health reports are collected by local stations. Regional base camps organise local information before it is shared with the central headquarters.</p>
+            </div>
+            <div>
+              <h3 class="cyan" style="font-size:14px;margin-bottom:10px">Resilient Communication</h3>
+              <p class="small">The concept includes alternate communication paths, offline data storage and later synchronisation when a connection returns. If every power source and communication path fails, the network cannot guarantee continuous operation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="publishedCustomPages"></div>
+    </section>
+
+    <!-- SECTION 2: ALL 15 INTELLIGENCE SYSTEMS -->
+    <section id="systems">
+      <div class="section-title">INTELLIGENCE SYSTEMS</div>
+      <p class="section-sub">A connected collection of tools for forest protection, environmental awareness, biodiversity monitoring and community support.</p>
+
+      <div class="grid system-grid">
+        <article class="panel system-card" id="climate">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Forest canopy and local climate">
+          <div class="panel-body"><div class="system-number">01 / ENVIRONMENT</div><h3>🌦️ Microclimate Prediction</h3><p>Combines temperature, humidity, wind, rainfall, vegetation and historical conditions to estimate local weather patterns and zone-level fire-risk indicators. Predictions include uncertainty and are not proof that a fire will occur.</p></div>
+        </article>
+        <article class="panel system-card" id="resources">
+          <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=700" alt="Forest camp and equipment">
+          <div class="panel-body"><div class="system-number">02 / COORDINATION</div><h3>🚒 Smart Resource Coordination</h3><p>Displays the availability and status of authorised response teams, equipment, medical supplies and support kits. It can suggest resource allocations for human coordinators to review.</p></div>
+        </article>
+        <article class="panel system-card" id="satellite">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700" alt="Earth from space">
+          <div class="panel-body"><div class="system-number">03 / REMOTE SENSING</div><h3>🛰️ Satellite Forest Change Detection</h3><p>Compares satellite imagery across time to identify possible canopy changes, vegetation loss, water changes and habitat disturbance. Ground observations are needed to validate findings.</p></div>
+        </article>
+        <article class="panel system-card" id="digital-twin">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Forest landscape">
+          <div class="panel-body"><div class="system-number">04 / VISUAL INTELLIGENCE</div><h3>🌐 Forest Digital Twin 2.0</h3><p>An interactive representation of five forest zones with sample station status, environmental indicators, fire-risk estimates, biodiversity observations, incidents and resource information.</p></div>
+        </article>
+        <article class="panel system-card" id="network">
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700" alt="Remote landscape">
+          <div class="panel-body"><div class="system-number">05 / CONNECTIVITY</div><h3>📶 Self-Healing Network 2.0</h3><p>Detects communication interruptions, identifies available alternate paths, stores information offline and synchronises records after reconnection. Network self-healing means rerouting data, not physically repairing damaged equipment.</p></div>
+        </article>
+        <article class="panel system-card" id="wildlife">
+          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700" alt="Wild deer in a forest">
+          <div class="panel-body"><div class="system-number">06 / BIODIVERSITY</div><h3>🐾 Wildlife Recognition & Migration Observatory</h3><p>Organises camera-trap and field observations, suggests candidate species when a verified model is connected, and tracks seasonal population trends and habitat use. Experts confirm uncertain species matches.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=700" alt="Green leaves and plant">
+          <div class="panel-body"><div class="system-number">07 / PLANT CONSERVATION</div><h3>🌱 Rare Flora Discovery System</h3><p>Allows field teams to submit plant photographs and observations. A connected model may suggest candidate plant species, while a botanist verifies the result. Sensitive rare-plant locations are restricted.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700" alt="Solar panels in sunlight">
+          <div class="panel-body"><div class="system-number">08 / CLEAN ENERGY</div><h3>🔋 Green Energy Intelligence</h3><p>Monitors sample solar and battery status, station energy availability and maintenance needs. Energy-aware scheduling can help prioritise essential monitoring when power is limited.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Forest landscape over time">
+          <div class="panel-body"><div class="system-number">09 / HISTORICAL INTELLIGENCE</div><h3>🕒 Forest Memory & Incident Replay</h3><p>Stores incident timelines, sample sensor events, communication status and response actions. Replay helps teams review what happened and identify opportunities to improve future preparedness.</p></div>
+        </article>
+        <article class="panel system-card" id="community">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Forest community landscape">
+          <div class="panel-body"><div class="system-number">10 / COMMUNITY SUPPORT</div><h3>🗣️ Multilingual Community Alert System</h3><p>Provides human-approved safety messages in local languages, with text and audio accessibility options. Alerts can be sent to people who voluntarily opt in through an approved system.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=700" alt="Dense forest habitat">
+          <div class="panel-body"><div class="system-number">11 / HABITAT INTELLIGENCE</div><h3>🌳 Habitat Stress Monitor</h3><p>Combines vegetation condition, water availability and ecological observations to flag areas that may need further field assessment.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Forest environment">
+          <div class="panel-body"><div class="system-number">12 / SOUND OBSERVATION</div><h3>🎧 Forest Sound Intelligence</h3><p>Can organise recorded bird and amphibian sounds for ecological study. Species identification requires a suitable model and expert verification.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=700" alt="Solar energy equipment">
+          <div class="panel-body"><div class="system-number">13 / MAINTENANCE</div><h3>🛠️ Predictive Maintenance Intelligence</h3><p>Uses station health reports, battery trends and communication status to highlight devices that may need inspection or maintenance.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Forest monitoring">
+          <div class="panel-body"><div class="system-number">14 / FIRE CONTEXT</div><h3>🔥 Context-Aware Fire Intelligence</h3><p>Combines sensor readings, visual evidence and authorised activity records to distinguish possible wildfire events from other smoke sources. Uncertain cases are flagged for human verification.</p></div>
+        </article>
+        <article class="panel system-card">
+          <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?w=700" alt="Wildlife in natural habitat">
+          <div class="panel-body"><div class="system-number">15 / COMMUNITY KNOWLEDGE</div><h3>🤝 Community Knowledge Network</h3><p>Supports voluntary, consent-based sharing of local environmental observations. Community members retain control over sensitive knowledge and personal information.</p></div>
+        </article>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <div class="panel-head">🛡️ Community Privacy & Responsible Conservation</div>
+        <div class="panel-body grid two-col">
+          <div><h3 class="green" style="font-size:14px;margin-bottom:9px">Community-first design</h3><p class="small">Tribal and forest-dwelling communities should participate voluntarily and with informed consent. The platform supports community-level reports and approved alerts, not covert tracking of individuals.</p></div>
+          <div><h3 class="cyan" style="font-size:14px;margin-bottom:9px">Protect sensitive information</h3><p class="small">Do not publish personal movement records or precise locations of rare species. Use access controls, minimal data collection and community-approved sharing rules.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE FOREST LAB -->
+    <section id="demo">
+      <div class="section-title">INTERACTIVE FOREST LAB</div>
+      <p class="section-sub">Explore a simulated forest network, test sample events, upload wildlife and plant photographs, and preview community alerts. All information stays in this local webpage demo.</p>
+
+      <div class="panel" style="margin-bottom:16px">
+        <div class="panel-head">🌐 Digital Twin — Five-Zone Network</div>
+        <div class="panel-body">
+          <div class="grid zone-grid" id="digitalZones">
+            <div class="zone"><div class="big">A</div>Zone A<br><span class="green">10 stations</span><p class="small">Normal</p></div>
+            <div class="zone"><div class="big">B</div>Zone B<br><span class="green">10 stations</span><p class="small">Normal</p></div>
+            <div class="zone"><div class="big">C</div>Zone C<br><span class="green">10 stations</span><p class="small">Normal</p></div>
+            <div class="zone"><div class="big">D</div>Zone D<br><span class="green">10 stations</span><p class="small">Normal</p></div>
+            <div class="zone"><div class="big">E</div>Zone E<br><span class="green">10 stations</span><p class="small">Normal</p></div>
+          </div>
+          <p class="small" style="margin-top:12px">The 50 stations are represented as simulated devices. Connect actual sensor hardware and a backend service to receive real readings.</p>
+        </div>
+      </div>
+
+      <div class="grid demo-grid">
+        <div class="panel">
+          <div class="panel-head">🧪 Forest Event Simulator <span class="green">LOCAL DEMO</span></div>
+          <div class="panel-body">
+            <p class="small">Choose an event to see how the dashboard responds. These are simulated examples, not real forest incidents.</p>
+            <label>Choose a forest zone</label>
+            <select id="eventZone"><option value="A">Zone A</option><option value="B">Zone B</option><option value="C">Zone C</option><option value="D">Zone D</option><option value="E">Zone E</option></select>
+            <div class="btn-row" style="margin-top:14px">
+              <button class="btn danger" onclick="simulate('fire')">🔥 Possible Fire</button>
+              <button class="btn warning" onclick="simulate('smoke')">🌫️ Smoke Detected</button>
+              <button class="btn" onclick="simulate('sensor')">📡 Sensor Failure</button>
+              <button class="btn" onclick="simulate('signal')">📶 Signal Loss</button>
+              <button class="btn" onclick="simulate('power')">🔋 Power Issue</button>
+              <button class="btn" onclick="simulate('wildlife')">🐾 Wildlife Sighting</button>
+              <button class="btn" onclick="simulate('reset')">↻ Reset</button>
+            </div>
+            <div class="panel" style="margin-top:16px">
+              <div class="panel-head">📋 Event Log</div>
+              <div class="panel-body" id="eventLog"><p class="small">No events yet. Select a simulation above.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">📶 Network & Energy Intelligence</div>
+          <div class="panel-body">
+            <div class="stat-row"><span>Communication Network</span><b class="green" id="networkStatus">Connected</b></div>
+            <div class="stat-row"><span>Offline Data Cache</span><b class="cyan" id="cacheStatus">Ready</b></div>
+            <div class="stat-row"><span>Energy Status</span><b class="green" id="energyStatus">Normal</b></div>
+            <div class="stat-row"><span>Monitoring Stations</span><b class="green" id="stationStatus">50 / 50</b></div>
+            <p class="small" style="margin-top:12px">Self-healing demonstration: the interface changes its sample network status when an outage is simulated. Real alternate routing requires a configured network and backend.</p>
+            <div class="panel" style="margin-top:15px">
+              <div class="panel-head">🌦️ Microclimate Risk Estimate</div>
+              <div class="panel-body">
+                <label>Temperature: <span id="tempValue">28</span>°C</label>
+                <input type="range" min="10" max="45" value="28" id="temperature">
+                <label>Humidity: <span id="humidityValue">62</span>%</label>
+                <input type="range" min="10" max="100" value="62" id="humidity">
+                <label>Wind level: <span id="windValue">11</span> km/h</label>
+                <input type="range" min="0" max="60" value="11" id="wind">
+                <div class="risk-meter"><span id="riskBar"></span></div>
+                <p class="small" id="riskText">Illustrative risk indicator: low. This is not a validated fire prediction.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🐾 Wildlife Recognition & Observation</div>
+          <div class="panel-body">
+            <p class="small">Upload an animal photograph to create an observation record. For real TensorFlow.js object detection, use the AI Surveillance tab.</p>
+            <label>Upload wildlife photograph</label>
+            <input type="file" accept="image/*" id="wildlifeFile">
+            <div class="upload-preview" id="wildlifePreview">Wildlife image preview will appear here</div>
+            <label>Candidate species / observation name</label>
+            <input id="wildlifeName" placeholder="Example: deer, elephant, unknown">
+            <label>Observation notes</label>
+            <textarea id="wildlifeNotes" placeholder="Describe the observation without sharing sensitive wildlife coordinates."></textarea>
+            <button class="btn primary" style="margin-top:12px" onclick="saveObservation('wildlife')">Save Wildlife Observation</button>
+            <div id="wildlifeRecords" style="margin-top:12px"></div>
+            <p class="small">Species suggestions from a future AI model must be checked by a qualified expert. Protect exact locations of vulnerable wildlife.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🌱 Rare Flora Discovery</div>
+          <div class="panel-body">
+            <p class="small">Upload a plant photograph to create a candidate flora record for expert review.</p>
+            <label>Upload plant photograph</label>
+            <input type="file" accept="image/*" id="plantFile">
+            <div class="upload-preview" id="plantPreview">Plant image preview will appear here</div>
+            <label>Candidate plant name</label>
+            <input id="plantName" placeholder="Enter a known name or 'unknown'">
+            <label>Plant observation notes</label>
+            <textarea id="plantNotes" placeholder="Describe the leaves, flowers or other visible features."></textarea>
+            <button class="btn primary" style="margin-top:12px" onclick="saveObservation('plant')">Submit for Botanist Review</button>
+            <div id="plantRecords" style="margin-top:12px"></div>
+            <p class="small">The record is marked as pending verification. Do not publish precise locations of rare or threatened plants.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🛰️ Satellite Change Detection Preview</div>
+          <div class="panel-body">
+            <p class="small">A visual concept for comparing forest conditions across two dates. These are illustrative photographs, not processed satellite data.</p>
+            <div class="grid two-col" style="margin-top:12px">
+              <div><img style="height:145px;width:100%;object-fit:cover;border-radius:8px" src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=600" alt="Illustrative earlier forest view"><p class="small" style="margin-top:6px">Sample view A — earlier</p></div>
+              <div><img style="height:145px;width:100%;object-fit:cover;border-radius:8px" src="https://images.unsplash.com/photo-1511497584788-876760111969?w=600" alt="Illustrative later forest view"><p class="small" style="margin-top:6px">Sample view B — later</p></div>
+            </div>
+            <div class="stat-row"><span>Comparison status</span><b class="warning-text">Illustrative only</b></div>
+            <div class="stat-row"><span>Potential changes</span><b class="cyan">Needs validation</b></div>
+            <p class="small">A real version needs dated satellite imagery, image alignment, change-detection processing and field verification.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🚒 Smart Resource Coordination</div>
+          <div class="panel-body">
+            <p class="small">Enter sample availability to display a simple planning summary.</p>
+            <label>Available response teams</label><input type="number" id="teams" min="0" max="100" value="4">
+            <label>Available support kits</label><input type="number" id="kits" min="0" max="1000" value="20">
+            <label>Available medical kits</label><input type="number" id="medical" min="0" max="1000" value="8">
+            <button class="btn primary" style="margin-top:12px" onclick="resourceSummary()">Update Resource Summary</button>
+            <div class="panel" style="margin-top:12px"><div class="panel-body" id="resourceResult"><p class="small">Sample resource summary will appear here.</p></div></div>
+            <p class="small">This is a planning aid only. Authorised people make actual resource decisions.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🤝 Community Knowledge & Reports</div>
+          <div class="panel-body">
+            <p class="small">Voluntary community-level reporting. Do not enter personal details, individual tracking information or precise private locations.</p>
+            <label>Community / general area (optional)</label><input id="communityArea" placeholder="Example: North forest settlement">
+            <label>Report type</label>
+            <select id="communityType"><option>Environmental observation</option><option>Possible smoke / fire concern</option><option>Water availability concern</option><option>Wildlife observation</option><option>Access or safety concern</option></select>
+            <label>Community report</label><textarea id="communityReport" placeholder="Share a general observation. Avoid personal information."></textarea>
+            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="communityConsent" style="width:auto"> I confirm this is a voluntary community-level demo report.</label>
+            <button class="btn primary" style="margin-top:12px" onclick="saveCommunity()">Submit Community Report</button>
+            <div id="communityRecords" style="margin-top:12px"></div>
+            <p class="small">Community consent, local governance and control over sensitive knowledge are essential in a real deployment.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🗣️ Multilingual Community Alert Preview</div>
+          <div class="panel-body">
+            <p class="small">Preview a sample safety notice in a selected language. This demo does not send SMS or contact anyone.</p>
+            <label>Choose language</label>
+            <select id="alertLanguage" onchange="previewAlert()">
+              <option value="en">English</option><option value="ta">தமிழ் — Tamil</option><option value="hi">हिन्दी — Hindi</option>
+              <option value="ml">മലയാളം — Malayalam</option><option value="kn">ಕನ್ನಡ — Kannada</option><option value="te">తెలుగు — Telugu</option>
+            </select>
+            <div class="panel" style="margin-top:12px"><div class="panel-body"><b class="green" style="font-size:12px">SAMPLE COMMUNITY NOTICE</b><p id="alertPreview" style="font-size:13px;line-height:1.7;margin-top:10px">Forest safety update: Please follow official local guidance and approved safety instructions.</p></div></div>
+            <button class="btn" style="margin-top:12px" onclick="previewAlert()">Refresh Preview</button>
+            <p class="small">A real service needs reviewed translations, accessibility support and approved alert distribution.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🕒 Forest Memory & Incident Replay</div>
+          <div class="panel-body">
+            <p class="small">Sample timeline of the monitoring network.</p>
+            <div class="timeline" id="memoryTimeline">
+              <div class="timeline-item"><b class="green">System initialised</b><br><span class="muted">Five zones registered in the demo.</span></div>
+              <div class="timeline-item"><b class="cyan">Stations checked</b><br><span class="muted">50 simulated stations listed.</span></div>
+              <div class="timeline-item"><b>Monitoring started</b><br><span class="muted">Sample environmental monitoring enabled.</span></div>
+            </div>
+            <button class="btn" onclick="replayMemory()">▶ Replay Sample Timeline</button>
+            <p class="small" style="margin-top:10px">A real incident replay would use time-stamped records from connected stations and authorised response logs.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">🔋 Green Energy Intelligence</div>
+          <div class="panel-body">
+            <div class="stat-row"><span>Sample solar availability</span><b class="green">Good</b></div>
+            <div class="progress"><span style="width:82%"></span></div>
+            <div class="stat-row"><span>Sample battery level</span><b class="cyan">76%</b></div>
+            <div class="progress"><span style="width:76%"></span></div>
+            <div class="stat-row"><span>Station maintenance</span><b class="green">No sample issue</b></div>
+            <p class="small" style="margin-top:12px">Illustrative values only. Real energy monitoring requires connected power-management hardware.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <div class="panel-head">🔬 Project Research Focus</div>
+        <div class="panel-body grid two-col">
+          <div><h3 class="green" style="font-size:14px;margin-bottom:9px">Core research question</h3><p class="small">How can an integrated forest monitoring platform provide reliable fire-risk assessment and early detection while identifying failures in its own monitoring infrastructure and communicating uncertainty to forest authorities?</p></div>
+          <div><h3 class="cyan" style="font-size:14px;margin-bottom:9px">How can the prototype be evaluated?</h3><p class="small">Measure detection performance, false alarms, detection delay, device-fault detection, outage recovery, monitoring coverage, alert confidence and quality of biodiversity observations.</p></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px">
+        <div class="panel-head">ℹ️ Prototype Limitations & Transparency</div>
+        <div class="panel-body">
+          <p class="small">
+            This platform combines preserved front-end prototype simulations with real browser integrations:
+            Leaflet + OpenStreetMap GIS mapping, permissioned Geolocation API tracking, TensorFlow.js COCO-SSD local object detection,
+            optional Open-Meteo weather feeds, and persistent Node.js operational state. Any simulated feeds, sensor baselines,
+            or illustrative statistics are explicitly badged as simulated demonstrations and never presented as live physical telemetry.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================
+       VIEWS 1-9: ADVANCED FOREST MANAGEMENT MODULES
+  ====================================================== -->
+  <section id="officer-dashboard" class="view-section"></section>
+  <section id="subordinate-dashboard" class="view-section"></section>
+  <section id="ai-surveillance" class="view-section"></section>
+  <section id="live-map" class="view-section"></section>
+  <section id="wildlife-protection" class="view-section"></section>
+  <section id="emergency-system" class="view-section"></section>
+  <section id="analytics" class="view-section"></section>
+  <section id="comms" class="view-section"></section>
+  <section id="admin-portal" class="view-section"></section>
+</main>
+
+<footer>
+  <div><b class="green">♧ FORESTGUARD AI</b> — Intelligent Forest Protection & Conservation Network</div>
+  <div>Protect • Preserve • Thrive</div>
+  <div>Advanced Forest Management System • Live Integrations + Clearly Badged Demos</div>
+</footer>
+
+<!-- MODAL & TOASTS -->
+<div class="modal-backdrop" id="fgModal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="panel-head">
+      <span id="fgModalTitle">Dialog</span>
+      <button class="btn sm danger" id="fgModalClose">✕ Close</button>
+    </div>
+    <div class="panel-body" id="fgModalBody"></div>
+  </div>
+</div>
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- LOCAL VENDOR LIBS -->
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/tf.min.js"></script>
+<script src="vendor/coco-ssd.min.js"></script>
+
+<!-- APPLICATION MODULES -->
+<script src="js/store.js"></script>
+<script src="js/legacy-lab.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/officer-dashboard.js"></script>
+<script src="js/subordinate-dashboard.js"></script>
+<script src="js/ai-surveillance.js"></script>
+<script src="js/live-map.js"></script>
+<script src="js/wildlife-module.js"></script>
+<script src="js/emergency-system.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/comms.js"></script>
+<script src="js/admin-portal.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
